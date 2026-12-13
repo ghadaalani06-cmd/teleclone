@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: teleclone
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: teleclone-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        value: https://teleclone.onrender.com
+
+databases:
+  - name: teleclone-db
+    plan: basic-256mb
+    databaseName: teleclone
+    user: teleclone
